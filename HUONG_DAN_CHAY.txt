@@ -1,0 +1,146 @@
+═══════════════════════════════════════════════════════════════
+    HƯỚNG DẪN CHẠY DEMO DEVOPS & CI/CD PIPELINE
+═══════════════════════════════════════════════════════════════
+
+📋 YÊU CẦU HỆ THỐNG:
+- Node.js >= 18.x
+- npm hoặc yarn
+- Git (để clone repository)
+
+═══════════════════════════════════════════════════════════════
+🚀 CÁCH CHẠY ỨNG DỤNG FRONTEND (React)
+═══════════════════════════════════════════════════════════════
+
+Bước 1: Mở terminal/command prompt
+
+Bước 2: Di chuyển vào thư mục frontend
+    cd frontend
+
+Bước 3: Cài đặt dependencies
+    npm install
+
+Bước 4: Chạy ứng dụng
+    npm run dev
+
+Bước 5: Mở trình duyệt và truy cập
+    http://localhost:5173
+
+═══════════════════════════════════════════════════════════════
+🔧 CÁCH CHẠY BACKEND (Express.js)
+═══════════════════════════════════════════════════════════════
+
+Bước 1: Mở terminal mới (giữ frontend đang chạy)
+
+Bước 2: Di chuyển vào thư mục gốc
+    cd ..
+
+Bước 3: Cài đặt dependencies (nếu chưa có)
+    npm install
+
+Bước 4: Chạy server
+    npm start
+    hoặc
+    npm run dev
+
+Bước 5: Server sẽ chạy tại
+    http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+🐳 CÁCH CHẠY VỚI DOCKER
+═══════════════════════════════════════════════════════════════
+
+Backend:
+    docker build -t devops-demo .
+    docker run -p 3000:3000 devops-demo
+
+Hoặc dùng docker-compose:
+    docker-compose up
+
+═══════════════════════════════════════════════════════════════
+📦 CÁCH BUILD PRODUCTION
+═══════════════════════════════════════════════════════════════
+
+Frontend:
+    cd frontend
+    npm run build
+
+Backend:
+    npm start
+
+═══════════════════════════════════════════════════════════════
+🧪 CHẠY TESTS
+═══════════════════════════════════════════════════════════════
+
+Backend tests:
+    npm test
+
+Frontend tests (nếu có):
+    cd frontend
+    npm test
+
+═══════════════════════════════════════════════════════════════
+❌ XỬ LÝ LỖI THƯỜNG GẶP
+═══════════════════════════════════════════════════════════════
+
+1. Lỗi "port already in use":
+   - Dừng process đang dùng port đó
+   - Hoặc đổi port trong file cấu hình
+
+2. Lỗi "module not found":
+   - Chạy lại: npm install
+
+3. Lỗi "cannot reach localhost":
+   - Kiểm tra server có đang chạy không
+   - Thử truy cập http://127.0.0.1:5173 thay vì localhost
+
+4. Trang trắng:
+   - Mở Developer Tools (F12) xem lỗi trong Console
+   - Kiểm tra file App.jsx có lỗi không
+
+═══════════════════════════════════════════════════════════════
+📝 CẤU TRÚC THƯ MỤC
+═══════════════════════════════════════════════════════════════
+
+Demo/
+├── frontend/              # React app
+│   ├── src/
+│   │   ├── App.jsx       # Component chính
+│   │   ├── main.jsx      # Entry point
+│   │   └── index.css     # Styles
+│   ├── package.json
+│   └── vite.config.js
+├── server.js              # Backend Express
+├── tests/                 # Test files
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+
+═══════════════════════════════════════════════════════════════
+🎯 TÍNH NĂNG DEMO
+═══════════════════════════════════════════════════════════════
+
+- Dashboard thống kê (Builds, Success, Failure, Uptime)
+- 7 bước Pipeline mô phỏng:
+  1. Git Checkout
+  2. Dependency Audit
+  3. Unit Testing
+  4. Security Scan
+  5. Build Artifact
+  6. Containerize
+  7. Cloud Deploy
+- Terminal logs mô phỏng
+- Chọn môi trường Staging/Production
+- Mô phỏng lỗi ngẫu nhiên (10% tại bước Test/Security)
+
+═══════════════════════════════════════════════════════════════
+📞 LIÊN HỆ & HỖ TRỢ
+═══════════════════════════════════════════════════════════════
+
+Nếu gặp vấn đề, kiểm tra:
+1. Node.js version: node --version
+2. npm version: npm --version
+3. Xem logs trong terminal
+4. Kiểm tra file README.md để biết thêm chi tiết
+
+═══════════════════════════════════════════════════════════════
+
